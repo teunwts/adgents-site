@@ -402,7 +402,8 @@ F.addEventListener('submit',async e=>{e.preventDefault();const err=document.getE
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent='That email doesn\'t look right.';return}
  if(d._honey)return;
  const b=document.getElementById('f-btn');b.disabled=true;b.textContent='Sending';
- try{const r=await fetch('https://formsubmit.co/ajax/teun@creative-pod.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...d,_subject:'Adgents enquiry: '+d.brand+' ('+d.annual_revenue+')',_template:'table',_captcha:'false'})});
+ try{const fd=new FormData(F);fd.append('_subject','Adgents enquiry: '+d.brand+' ('+d.annual_revenue+')');fd.append('_template','table');fd.append('_captcha','false');
+  const r=await fetch('https://formsubmit.co/ajax/teun@creative-pod.com',{method:'POST',headers:{'Accept':'application/json'},body:fd});
   const j=await r.json().catch(()=>({}));
   if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');
   F.style.display='none';document.getElementById('f-ok').classList.add('on');
