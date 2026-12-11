@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Adgents Studio</title>
+<meta name="claude:search" content="Website concept for Adgents Studio, an ad studio that builds a weekly ad engine for DTC brands doing 1M+ a year. Dark premium site with macro photos of matches, fire and studio light: the problem, the weekly loop, how testing works, a roadmap of engine modules, four packages, the crew and a call to action. Also: agency website, landing page, studio site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Adgents Studio builds a weekly ad engine for seven-figure DTC brands. Agents do the heavy lifting, two humans make the calls.">
+<meta property="og:title" content="Adgents Studio · We make banger ads. A lot of them.">
+<meta property="og:description" content="A weekly ad engine for seven-figure DTC brands. Agents prepare, humans decide.">
+<meta property="og:image" content="https://teunwts.github.io/adgents-site/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/adgents-beeldmerk-wit.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f6efe3;--mute:#a7adbf;--dim:#6c7286;--blue:#2f9bf0;--bg:#06080f;--bg2:#0a0e1a;--line:#ffffff1c;--fire:#ffb05a}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(72px,10vw,150px);position:relative}
+h1{font:600 clamp(52px,8.4vw,124px)/.96 Fraunces,serif;letter-spacing:-.025em;text-wrap:balance}
+h2{font:600 clamp(40px,5.6vw,80px)/1.0 Fraunces,serif;letter-spacing:-.018em;text-wrap:balance}
+h3{font:600 clamp(26px,2.4vw,34px)/1.12 Fraunces,serif}
+h1 em,h2 em,h3 em{font-weight:300;font-style:italic}
+.lab{font:600 13px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:36em;margin-top:24px}
+.dot{color:var(--blue)}
+.grain::after{content:"";position:absolute;inset:0;opacity:.1;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:600 15px/1 Inter;letter-spacing:.01em;transition:transform .2s}
+.btn::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff40}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s}
+nav.solid{background:#06080fe6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+nav .lg{display:flex;align-items:center;gap:12px;text-decoration:none}
+nav .lg img:first-child{height:28px}nav .lg img:last-child{height:11px}
+nav ul{display:flex;gap:28px;list-style:none;font:500 14px/1 Inter;color:var(--mute)}
+nav ul a{text-decoration:none}nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+@media(max-width:900px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero>img{position:absolute;left:0;right:0;top:0;width:100%;height:70%;object-fit:cover;object-position:40% 58%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,15,.6) 0%,rgba(6,8,15,0) 22%,rgba(6,8,15,0) 48%,var(--bg) 70%);z-index:1}
+.hero .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,5vw,72px)}
+.hero .in,.cta .in{margin:auto auto 0}.herotx{margin-left:auto;max-width:760px;text-align:right}.herotx h1{font-size:clamp(44px,5.2vw,80px)}.herotx .lead{margin-left:auto;max-width:30em}.herotx .acts{justify-content:flex-end}@media(max-width:700px){.herotx{text-align:left;margin-left:0}.herotx .lead{margin-left:0}.herotx .acts{justify-content:flex-start}}
+.hero .lead{color:#c9cdd9}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+
+/* marquee-ish statement */
+.state{border-block:1px solid var(--line);background:var(--bg2)}
+.state .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}
+.state div{padding:30px 22px;border-left:1px solid var(--line);font:600 clamp(18px,1.8vw,24px)/1.2 Fraunces,serif}
+.state div:first-child{border-left:0;padding-left:0}
+.state small{display:block;font:500 13px/1.4 Inter;color:var(--dim);margin-top:8px;letter-spacing:.02em}
+@media(max-width:760px){.state .in{grid-template-columns:1fr 1fr}.state div:nth-child(3){border-left:0;padding-left:0}}
+
+/* split sections */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:min(92vh,860px)}
+.split .ph{position:relative;overflow:hidden}.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,8vw,120px) max(5vw,18px)}
+.split.rev .ph{order:2}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}.split .ph{min-height:68vh}.split.rev .ph{order:0}}
+.pains{list-style:none;margin-top:36px}
+.pains li{padding:18px 0;border-top:1px solid var(--line);font:400 19px/1.5 Inter;color:#d6d9e2;display:flex;gap:16px}
+.pains li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--fire);margin-top:10px}
+
+/* doorfik statement */
+.big{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden}
+.big>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,15,.92) 0%,rgba(6,8,15,.5) 50%,rgba(6,8,15,.1) 100%);z-index:1}
+.big .in{position:relative;z-index:2;width:100%}
+.big h2{max-width:11em;font-size:clamp(44px,7vw,108px)}
+
+/* engine loop */
+.loop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:64px}
+.loop div{border-top:2px solid var(--blue);padding-top:22px}
+.loop b{display:block;font:600 13px/1 Inter;letter-spacing:.14em;color:var(--blue);margin-bottom:14px}
+.loop span{font:600 30px/1.1 Fraunces,serif}
+.loop p{font-size:16px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.loop{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.loop{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:80px}
+.duo div{border-top:1px solid #ffffff33;padding-top:26px}
+.duo ul{list-style:none;margin-top:14px}.duo li{padding:11px 0;border-bottom:1px solid var(--line);color:#d6d9e2}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+
+/* prism */
+.prism{position:relative;overflow:hidden}
+.prism>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}
+.prism::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,15,.85),rgba(6,8,15,.25) 45%,rgba(6,8,15,.9));z-index:1}
+.prism .in{position:relative;z-index:2}
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:340px}
+.axes div{background:#06080fcc;border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(6px)}
+.axes b{font:600 13px/1 Inter;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.axes p{margin-top:10px;color:#d6d9e2}
+@media(max-width:760px){.axes{grid-template-columns:minmax(0,1fr);margin-top:220px}}
+
+/* roadmap */
+.road{background:var(--bg2)}
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:64px}
+.mods article{border:1px solid var(--line);border-radius:18px;padding:24px 22px 26px;background:#06080f;display:flex;flex-direction:column;gap:10px;min-height:210px}
+.mods article.live{border-color:#2f9bf066;background:linear-gradient(180deg,#0c1730,#06080f)}
+.chip{align-self:flex-start;font:600 11px/1 Inter;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:99px}
+.chip.l{background:var(--blue);color:#fff}.chip.b{background:#ffb05a22;color:var(--fire);box-shadow:inset 0 0 0 1px #ffb05a55}.chip.n{color:var(--mute);box-shadow:inset 0 0 0 1px #ffffff2e}
+.mods h3{font-size:24px}.mods p{font-size:15px;color:var(--mute)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--mute)}
+@media(max-width:1000px){.mods{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.mods{grid-template-columns:minmax(0,1fr)}}
+
+/* offers */
+.offers{position:relative}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:64px}
+.ladder article{border:1px solid var(--line);border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,#0b0f1c,#06080f)}
+.ladder article.hot{border-color:#ffb05a66;box-shadow:0 0 80px -40px #ffb05a}
+.ladder .n{font:600 13px/1 Inter;letter-spacing:.14em;color:var(--blue)}
+.ladder h3{font-size:34px}.ladder i{font:300 19px/1.35 Fraunces,serif;color:#d6d9e2}
+.ladder ul{list-style:none;margin:14px 0 18px;flex:1}.ladder li{font-size:15px;color:var(--mute);padding:9px 0;border-top:1px solid var(--line)}
+.ladder .p{font:600 30px/1 Fraunces,serif;border-top:1px solid #ffffff33;padding-top:18px}
+.ladder .p small{display:block;font:500 13px/1.4 Inter;color:var(--dim);margin-top:8px}
+@media(max-width:1000px){.ladder{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ladder{grid-template-columns:minmax(0,1fr)}}
+.offers .strip{margin-top:46px;height:clamp(180px,26vw,360px);border-radius:22px;overflow:hidden;position:relative}
+.offers .strip img{width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:64px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:linear-gradient(90deg,var(--blue),var(--fire))}
+.tl div{position:relative;padding-top:44px}
+.tl div::before{content:"";position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 6px var(--bg)}
+.tl b{font:600 13px/1 Inter;letter-spacing:.14em;color:var(--blue)}.tl h3{margin:12px 0 8px}.tl p{color:var(--mute)}
+@media(max-width:700px){.tl{grid-template-columns:minmax(0,1fr)}.tl::before{display:none}}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font:600 clamp(20px,2vw,26px)/1.25 Fraunces,serif;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";color:var(--blue);font-family:Inter;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:12px;max-width:44em}
+
+/* cta */
+.cta{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,15,.4),rgba(6,8,15,.15) 40%,rgba(6,8,15,.95));z-index:1}
+.cta .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(60px,8vw,120px)}
+
+/* fire story */
+.fire{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.fire article{position:relative;border-radius:22px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;border:1px solid var(--line)}
+.fire article>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fire article::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,15,0) 35%,rgba(6,8,15,.92));z-index:1}
+.fire .t{position:relative;z-index:2;padding:26px}
+.fire b{font:600 13px/1 Inter;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.fire h3{margin:10px 0 8px}.fire p{color:#c9cdd9;font-size:15px}
+@media(max-width:900px){.fire{grid-template-columns:minmax(0,1fr)}.fire article{min-height:420px}}
+.imgband{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;overflow:hidden}
+.imgband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.imgband::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,15,.35),rgba(6,8,15,0) 35%,rgba(6,8,15,.92));z-index:1}
+.imgband .in{position:relative;z-index:2;width:100%;padding-bottom:clamp(56px,7vw,100px);margin:auto auto 0}
+/* who */
+.who{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.who .ph{border-radius:22px;overflow:hidden;aspect-ratio:4/5}.who .ph img{width:100%;height:100%;object-fit:cover}
+.checks{list-style:none;margin-top:30px}
+.checks li{padding:16px 0;border-top:1px solid var(--line);display:flex;gap:14px;font-size:18px;color:#d6d9e2}
+.checks li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:9px}
+.checks li.no::before{background:transparent;box-shadow:inset 0 0 0 1.5px var(--dim)}.checks li.no{color:var(--dim)}
+@media(max-width:860px){.who{grid-template-columns:minmax(0,1fr)}}
+/* form */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.form label{display:flex;flex-direction:column;gap:8px;font:500 14px Inter;color:var(--mute)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font:400 16px/1.4 Inter;color:var(--ink);background:#0b0f1c;border:1px solid #ffffff2a;border-radius:12px;padding:14px 16px;min-height:52px;width:100%}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.form button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 32px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px Inter}
+.form button::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.form button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.form button[disabled]{opacity:.5;cursor:wait}
+.note{font-size:14px;color:var(--fire);display:none}.note.on{display:block}
+.okmsg{display:none;border:1px solid #2f9bf066;border-radius:18px;padding:30px;margin-top:40px;background:#0c1730}
+.okmsg.on{display:block}.okmsg h3{margin-bottom:8px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:30px}
+footer a{color:var(--mute)}
+html.shot .hero{min-height:900px}html.shot .big{min-height:800px}html.shot .cta{min-height:860px}html.shot .split{min-height:800px}html.shot nav{position:absolute}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style></head><body>
+
+<nav id="nav"><div class="in">
+ <a class="lg" href="#top" aria-label="Adgents Studio"><img src="img/adgents-beeldmerk-wit.svg" alt=""><img src="img/adgents-woordmerk-wit.svg" alt="Adgents Studio"></a>
+ <ul><li><a href="#problem">Problem</a></li><li><a href="#engine">Engine</a></li><li><a href="#roadmap">Roadmap</a></li><li><a href="#offers">Offers</a></li><li><a href="#crew">Crew</a></li><li><a href="#contact">Contact</a></li></ul>
+ <a class="btn" href="#contact">Book a call</a>
+</div></nav>
+
+<header class="hero grain" id="top">
+ <img src="img/w1.jpg" alt="A row of matches lighting one another in the dark">
+ <div class="in"><div class="herotx">
+  <div class="lab">For seven-figure DTC brands</div><h1>We make banger ads. <em>A lot of them.</em></h1>
+  <p class="lead">An ad engine built around your brand. Agents do the heavy lifting every week. Two humans make every call that needs taste.</p>
+  <div class="acts"><a class="btn ghost" href="#engine">See the engine</a><a class="btn" href="#contact">Book a call</a></div>
+ </div></div>
+</header>
+
+<section class="state" aria-label="At a glance"><div class="in">
+ <div>Live in two weeks<small>first drop in week 2</small></div>
+ <div>Every week a new round<small>tests, not guesses</small></div>
+ <div>Agents prepare<small>research, variants, data</small></div>
+ <div>Humans decide<small>angles, copy, what ships</small></div>
+</div></section>
+
+<section class="split" id="problem">
+ <div class="ph grain"><img src="img/c10.jpg" alt="A burnt-out match at the start of a row of unused ones" style="object-position:50% 70%"></div>
+ <div class="tx"><div class="lab">The problem</div><h2>How many winners do you have <em>left?</em></h2>
+  <p class="lead">Past €1M a year the product is rarely the problem. Creative is. And it burns out faster than most teams can replace it.</p>
+  <ul class="pains"><li>Your best ads die in weeks, the next ones aren't ready.</li><li>Tests run. Nobody turns the data into the next brief.</li><li>Freelancers, tools and agencies, all in separate tabs.</li><li>The algorithm wants variety. Your team can't make enough of it.</li></ul>
+ </div>
+</section>
+
+<section class="big grain">
+ <img src="img/01.jpg" alt="One match lighting the next" style="object-position:55% 60%">
+ <div class="in"><div class="lab">The idea</div><h2>Every ad lights <em>the next.</em></h2>
+ <p class="lead">Every round we ship teaches the next one. Winners get a sequel, losers get cut, learnings compound. That's how one spark becomes a fire.</p></div>
+</section>
+
+<section class="imgband grain">
+ <img src="img/e01.jpg" alt="An engine block alone in an empty dark room" style="object-position:50% 60%">
+ <div class="in"><div class="lab">What we build</div><h2>An ad engine. <em>Built around your brand.</em></h2>
+ <p class="lead" style="color:#c9cdd9">Not a campaign. Not a freelancer. A machine that runs every week, learns every week and gets hotter the longer it runs.</p></div>
+</section>
+
+<section class="band grain" id="fire" style="background:radial-gradient(60% 60% at 100% 0%,#0c1430,transparent 60%),var(--bg)">
+ <div class="in">
+  <div class="lab">How it runs</div><h2>Every engine runs <em>on fire.</em></h2>
+  <p class="lead">Fire needs three things. So does a winning ad account. We bring all three.</p>
+  <div class="fire">
+   <article><img src="img/e03.jpg" alt="A spark plug firing a blue spark"><div class="t"><b>The spark</b><h3>Strategy is <em>the spark.</em></h3><p>The angle, the persona, the idea worth testing. Two humans light it, every week.</p></div></article>
+   <article><img src="img/e02.jpg" alt="A lit match resting on an engine" style="object-position:60% 50%"><div class="t"><b>The fuel</b><h3>Your data is <em>the fuel.</em></h3><p>Your spend, your reviews, your learnings. The more we know, the hotter it runs.</p></div></article>
+   <article><img src="img/e08.jpg" alt="An engine lit like a product shoot" style="object-position:50% 55%"><div class="t"><b>The air</b><h3>Volume is <em>the air.</em></h3><p>Agents make fresh variants every week, so the fire can breathe and never dies out.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band grain" id="engine" style="background:radial-gradient(70% 60% at 100% 0%,#0c1430,transparent 60%),var(--bg)">
+ <div class="in">
+  <div class="lab">The engine</div><h2>One loop. <em>Every week.</em></h2>
+  <p class="lead">No campaigns that start from zero. A rhythm that never stops, run by agents and steered by two people who've done this for brands like yours.</p>
+  <div class="loop">
+   <div><b>MON</b><span>Data in</span><p>Agents read last week's numbers and flag what wins and what tires.</p></div>
+   <div><b>TUE</b><span>Angles</span><p>One hour of strategy: who we target next, with which angle and offer, and why.</p></div>
+   <div><b>WED</b><span>Make</span><p>Statics, video statics and edits in your house style. Volume without the slop.</p></div>
+   <div><b>THU</b><span>Approve</span><p>You see the copy first. Formats only after your yes.</p></div>
+   <div><b>FRI</b><span>Ship</span><p>A fresh drop, named and ready per ad set. Then it starts again, a little smarter.</p></div>
+  </div>
+  <div class="duo">
+   <div><h3>Agents <em>prepare.</em></h3><ul><li>Read your reviews, comments and competitors</li><li>Find the ads that win in your category</li><li>Build variants in your house style</li><li>Read your ads every single day</li></ul></div>
+   <div><h3>Humans <em>decide.</em></h3><ul><li>Pick the personas, angles and offers</li><li>Write and approve every line</li><li>Decide what goes live</li><li>Turn the results into the next brief</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band prism grain">
+ <img src="img/w3.jpg" alt="A prism splitting one beam of light into many">
+ <div class="in">
+  <div class="lab">How we test</div><h2>One insight. <em>Every angle.</em></h2>
+  <p class="lead" style="color:#c9cdd9">Every ad set isolates one thing, so every result means something. No more "we tried 40 ads and one worked, no idea why".</p>
+  <div class="axes"><div><b>Persona</b><p>Who are we talking to, in their own words.</p></div><div><b>Angle</b><p>Why they should care, right now.</p></div><div><b>Offer</b><p>What makes saying yes easy.</p></div></div>
+ </div>
+</section>
+
+<section class="band road grain" id="roadmap">
+ <div class="in">
+  <div class="who" style="margin-bottom:10px"><div><div class="lab">Roadmap</div><h2>The whole ad stack. <em>One engine.</em></h2><p class="lead">We build the engine module by module, on real brands first. Some parts already run every week. The rest is where we're going.</p></div><div class="ph" style="aspect-ratio:16/11"><img src="img/e06.jpg" alt="An engine built from matchsticks"></div></div>
+  <div class="mods" id="mods"></div>
+  <div class="legend"><span class="chip l">Live</span> runs for clients every week <span class="chip b">Building</span> in the workshop now <span class="chip n">Next</span> on the roadmap</div>
+ </div>
+</section>
+
+<section class="band grain" id="who">
+ <div class="in who">
+  <div><div class="lab">Who it's for</div><h2>Seven figures. <em>Proven product.</em></h2>
+   <p class="lead">This is a high-ticket system for brands that already work. If you haven't found product-market fit yet, the engine has nothing to burn. Once you have, it turns a few winners into a steady supply.</p>
+   <ul class="checks"><li>DTC brands doing $1M / €1M+ in annual revenue</li><li>Proven product-market fit: you already sell, every day</li><li>Spending real money on Meta, and ready to spend more</li><li>Want structure, learnings and volume, not one more freelancer</li><li class="no">Pre-launch, or still looking for your first winner? Not yet. Come back when it sells.</li></ul></div>
+  <div class="ph"><img src="img/e16.jpg" alt="A blue and an orange flame twisting together"></div>
+ </div>
+</section>
+
+<section class="band offers grain" id="offers">
+ <div class="in">
+  <div class="lab">Work with us</div><h2>From first spark to <em>full fire.</em></h2>
+  <p class="lead">Four ways in. Start small, prove it on your own data, then scale. No menus, no hourly rates, no surprises.</p>
+  <div class="ladder">
+   <article><span class="n">01 · PILOT</span><h3>First Spark</h3><i>Find the spark before you pour on fuel.</i><ul><li>8 weeks, first drop live in week 2</li><li>Research, personas and a test plan</li><li>12 fresh statics every week, plus video</li><li>Readout: your winning combination</li></ul><div class="p">€14,999<small>one-off · for brands doing €1M to €5M</small></div></article>
+   <article class="hot"><span class="n">02 · THE ENGINE</span><h3>Fuel</h3><i>Fuel what works.</i><ul><li>60 statics, 10 video statics, 4 video ads a month</li><li>A daily read of your ads</li><li>Winners extended before they burn out</li><li>Strategy every two weeks</li></ul><div class="p">from €7,499<small>per month · minimum 3 months</small></div></article>
+   <article><span class="n">03 · SCALE</span><h3>Full Fire</h3><i>From first spark to full fire.</i><ul><li>Double the volume, every month</li><li>New scripts and creator briefs</li><li>Weekly strategy, budget moves</li><li>A quarterly roadmap</li></ul><div class="p">On request<small>for brands doing €10M+</small></div></article>
+   <article><span class="n">04 · IN HOUSE</span><h3>Torch</h3><i>We light it. Your team carries it.</i><ul><li>The engine built into your accounts</li><li>Your team trained at the controls</li><li>A playbook for the weekly loop</li><li>We keep it lit, monthly</li></ul><div class="p">On request<small>for teams of two or more</small></div></article>
+  </div>
+  <div class="strip grain"><img src="img/w4.jpg" alt="Matchboxes from small to large"></div>
+ </div>
+</section>
+
+<section class="split rev" id="crew">
+ <div class="ph grain"><img src="img/bts.jpg" alt="Teun and Cas at work" style="object-position:40% 50%"></div>
+ <div class="tx"><div class="lab">The crew</div><h2>Two halves of <em>one letter.</em></h2>
+  <p class="lead">Look at our logo. The bold stroke is the strategist, the fine stroke is the engineer. The dot is what comes out of it: your next winning ad.</p>
+  <div class="duo" style="margin-top:44px">
+   <div><h3>Teun</h3><p style="color:var(--mute);margin-top:8px">Creative strategist. Obsessed with the angle that sells. Makes the taste call on every ad before it ships.</p></div>
+   <div><h3>Cas</h3><p style="color:var(--mute);margin-top:8px">AI specialist. The human MCP. Builds the engine underneath and makes sure it runs, every week, without drama.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band grain" style="background:radial-gradient(60% 60% at 0% 100%,#1d130a,transparent 60%),var(--bg)">
+ <div class="in">
+  <div class="lab">How we start</div><h2>Live in <em>two weeks.</em></h2>
+  <div class="tl">
+   <div><b>WEEK 1</b><h3>We build</h3><p>Research, personas, angles, a test plan and your engine.</p></div>
+   <div><b>WEEK 2</b><h3>First drop live</h3><p>The first round of ads, ready per ad set.</p></div>
+   <div><b>WEEK 4</b><h3>First learnings</h3><p>What carries your spend, and what we test next.</p></div>
+  </div>
+  <p class="lead" style="margin-top:56px">What we need from you: access to Meta, Shopify and your footage, fast feedback on copy, and one point of contact. That's it.</p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="in" style="max-width:900px">
+  <div class="lab">Fair questions</div><h2 style="margin-bottom:44px">Before you <em>ask.</em></h2>
+  <details><summary>Isn't this just AI slop at scale?</summary><p>Volume without taste is slop. That's why every line, every angle and every ad that goes live passes two humans first. The agents make us fast. We make it good.</p></details>
+  <details><summary>Are we big enough?</summary><p>If you do seven figures a year with a product that already sells, yes. Below that, spend your money on finding the product first. We'll still be here.</p></details>
+  <details><summary>Do we need a new shoot?</summary><p>No. We start with the footage and assets you already have. Fresh footage is an add-on when the data says you need it.</p></details>
+  <details><summary>Who runs our ads?</summary><p>You or your media buyer keep the keys. We read your account every day and tell you what to scale, what to cut and where the budget should go.</p></details>
+  <details><summary>Why not hire a freelancer?</summary><p>A freelancer gives you ads. We give you a system that ships, reads and learns every week, and gets better the longer it runs.</p></details>
+  <details><summary>How fast can we start?</summary><p>Kick-off within two weeks of the call. First drop live two weeks after that.</p></details>
+ </div>
+</section>
+
+<section class="band grain" id="contact" style="background:radial-gradient(60% 70% at 100% 100%,#1d130a,transparent 60%),var(--bg2)">
+ <div class="in" style="max-width:900px">
+  <div class="lab">Contact</div><h2>Tell us what's <em>burning.</em></h2>
+  <p class="lead">A few questions so the first call is useful. We reply within two working days.</p>
+  <form class="form" id="form" novalidate>
+   <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+   <label>Work email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+   <label>Brand<input id="f-brand" name="brand" autocomplete="organization" required></label>
+   <label>Website<input id="f-site" name="website" placeholder="brand.com"></label>
+   <label>Annual revenue<select id="f-rev" name="annual_revenue" required><option value="">Choose</option><option>Under 1M</option><option>1M to 3M</option><option>3M to 10M</option><option>10M to 25M</option><option>25M+</option></select></label>
+   <label>Monthly Meta spend<select id="f-spend" name="monthly_meta_spend"><option value="">Choose</option><option>Under 15k</option><option>15k to 40k</option><option>40k to 75k</option><option>75k to 150k</option><option>150k+</option></select></label>
+   <p class="note full" id="f-note">We work with brands doing seven figures a year. Send it anyway if you're close, we'll be honest about the fit.</p>
+   <label class="full">What's burning?<textarea id="f-msg" name="message" placeholder="Where are your ads stuck right now?"></textarea></label>
+   <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <div class="full" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><button type="submit" id="f-btn">Send</button><span id="f-err" style="color:var(--fire);font-size:14px"></span></div>
+  </form>
+  <div class="okmsg" id="f-ok"><h3>Got it. <em>The spark is lit.</em></h3><p class="lead" style="margin-top:6px">We'll get back to you within two working days.</p></div>
+ </div>
+</section>
+
+<section class="cta grain" id="call">
+ <img src="img/04.jpg" alt="A match flame reflected in a camera lens" style="object-position:50% 40%">
+ <div class="in">
+  <img src="img/adgents-logo-wit.svg" alt="Adgents Studio" style="height:90px;margin-bottom:44px">
+  <h1>Let's light <em>yours.</em></h1>
+  <p class="lead" style="color:#c9cdd9">A 30-minute call. We look at your ads and show you where the engine wins first. Seven-figure brands only.</p>
+  <div class="acts"><a class="btn" href="#contact">Book a call</a><a class="btn ghost" href="https://www.instagram.com/adgents.studio/">DM ENGINE on Instagram</a></div>
+ </div>
+</section>
+<footer><div class="in"><span>© 2026 Adgents Studio</span><span>Part of <a href="https://creative-pod.com">The Creative Pod</a></span><span>@adgents.studio</span></div></footer>
+
+<script>
+{
+if(location.search.includes('shot'))document.documentElement.classList.add('shot');
+const M=[
+['l','Statics engine','Statics in your house style, every week, from winning formats and your real reviews.'],
+['l','Video editing','Raw footage to edited, captioned video ads, with a human on every cut.'],
+['l','Hook testing','New hooks tested on cold audiences before a euro goes to media.'],
+['b','Research & personas','Reviews, comments and competitors turned into personas in their own words.'],
+['b','Creative dashboard','One screen: what runs, what tires, what we test next.'],
+['b','Footage library','Every clip transcribed, tagged and searchable, so nothing gets shot twice.'],
+['n','Ad copy','Primary text, headlines and CTAs per ad, written to the angle.'],
+['n','Media buying','Winners straight into the right structure, with budget advice.'],
+['n','Landing pages','A lander per persona and angle, built from the same foundation.'],
+['n','Offer lab','Bundles and offers tested like creative, not guessed.'],
+['n','Modular shoots','Hooks, bodies and CTAs shot as blocks the engine can remix.'],
+['n','Market radar','A monthly read on trending products, categories and new personas.']];
+const L={l:'Live',b:'Building',n:'Next'};
+document.getElementById('mods').innerHTML=M.map(([s,t,d])=>`<article class="${s=='l'?'live':''}"><span class="chip ${s}">${L[s]}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+const F=document.getElementById('form'),rev=document.getElementById('f-rev');
+rev.addEventListener('change',()=>document.getElementById('f-note').classList.toggle('on',rev.value==='Under 1M'));
+F.addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('f-err');err.textContent='';
+ const d=Object.fromEntries(new FormData(F));
+ if(!d.name||!d.email||!d.brand||!d.annual_revenue){err.textContent='Please fill in name, email, brand and revenue.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent='That email doesn\'t look right.';return}
+ if(d._honey)return;
+ const b=document.getElementById('f-btn');b.disabled=true;b.textContent='Sending';
+ try{const r=await fetch('https://formsubmit.co/ajax/teun@creative-pod.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({...d,_subject:'Adgents enquiry: '+d.brand+' ('+d.annual_revenue+')',_template:'table',_captcha:'false'})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||String(j.success)==='false')throw new Error(j.message||'failed');
+  F.style.display='none';document.getElementById('f-ok').classList.add('on');
+ }catch(x){b.disabled=false;b.textContent='Send';err.textContent='Something went wrong. Mail us at teun@creative-pod.com instead.'}
+});
+const nav=document.getElementById('nav');const on=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',on,{passive:true});on();
+}
+</script>
+</body></html>
